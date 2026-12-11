@@ -61,3 +61,19 @@ elle yapılan düzenlemeler bir sonraki adımda kullanılır.
   için profesyonel yazılım (ör. res2dif, ModelVision) kullanılmalıdır.
 - Kaynak sınıflandırması ön niteliktedir; JORC / NI 43-101 raporu yerine geçmez.
 - Kotlar gerçek SRTM/DEM verisiyle beslenmelidir; örnek veri demonstrasyondur.
+
+## Görselden aday fay çıkarma
+
+SRTM/eğim ısı haritası görüntüsünden (renk skalası çubuklu PNG/JPG) veya
+sayısal matristen aday fay (lineament) çıkarır:
+
+```bash
+python -m jeofizik.gorsel_fay --gorsel egim_haritasi.png --png faylar.png --json faylar.json
+python -m jeofizik.gorsel_fay --matris dem.npy --png faylar.png
+```
+
+Algoritma: ısı haritası + renk skalası otomatik tespiti → hücre ızgarası →
+sayısal matris → gradyan eşiği → Hough dönüşümü → segment (azimut, uzunluk,
+destek). Çıktı PNG üzerinde fay izleri çizili gelir. Adaylar doğrulama
+gerektirir: jeofizik (manyetik/gravite doğrusallıkları) ve sondaj verisiyle
+kesinleştirilmelidir.
