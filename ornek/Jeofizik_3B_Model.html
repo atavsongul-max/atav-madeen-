@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><title>3B Jeofizik Model</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>body{margin:0;font-family:Segoe UI,Arial}#c{position:absolute;inset:0}</style>
+</head><body><div id="c"></div><script>
+const DEM={"type": "surface", "x": [675, 700, 750], "y": [1250, 1350], "z": [[800.0, 800.0, 800.0], [852.5, 852.5, 852.5]], "colorscale": "Earth", "opacity": 0.9, "hovertemplate": "X: %{x} m<br>Y: %{y} m<br>Model kotu: %{z:.0f} m<extra>Model</extra>", "showlegend": false},LAYOUT={"title": {"text": "3B Jeofizik Model + Ruhsat + Yap\u0131lar"}, "scene": {"xaxis": {"title": "Do\u011fu (m)"}, "yaxis": {"title": "Kuzey (m)"}, "zaxis": {"title": "Kot (m)"}}, "margin": {"l": 0, "r": 0, "t": 40, "b": 0}},RUHSAT=[{"adi": "\u00d6RNEK RUHSAT \u2014 IV.c Grup", "renk": "#e6194b", "noktalar": [[350, 800, 808.0], [1150, 800, 808.0], [1150, 1700, 808.0], [350, 1700, 808.0], [350, 800, 808.0]]}],FAYLAR=[{"adi": "FAY_01: aday fay", "renk": "#ff6600", "noktalar": [[442.9487564491492, 1271.3033580675503, 808.0], [823.7179102175176, 1595.3633085991157, 808.0]]}];
+const iz=t=>({type:'scatter3d',mode:'lines+markers',
+ x:t.noktalar.map(p=>p[0]),y:t.noktalar.map(p=>p[1]),z:t.noktalar.map(p=>p[2]),
+ line:{color:t.renk,width:9},marker:{size:4,color:t.renk},name:t.adi,hovertext:t.adi,hoverinfo:'text'});
+Plotly.newPlot('c',[DEM].concat(RUHSAT.map(iz)).concat(FAYLAR.map(iz)),LAYOUT,{responsive:true});
+</script></body></html>
