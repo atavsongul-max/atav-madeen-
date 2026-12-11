@@ -54,9 +54,21 @@ YONTEM_PROFIL_GEOMETRISI = {
 
 def grup_norm(hedef_tipi: str) -> str:
     t = (hedef_tipi or "").strip().upper()
-    for anahtar in ("IV.Ç", "IV.C", "IV.A", "IV.B", "I", "II", "III", "IV", "V"):
-        if t.startswith(anahtar):
-            return "IV.ç" if anahtar in ("IV.Ç",) else anahtar
+    if t.startswith("IV"):
+        harf = t[3:4] if len(t) > 3 else ""
+        if harf in ("A", "B", "C"):
+            return "IV." + harf.lower()
+        if harf == "Ç":
+            return "IV.ç"
+        return "IV"
+    if t.startswith("III"):
+        return "III"
+    if t.startswith("II"):
+        return "II"
+    if t.startswith("I"):
+        return "I"
+    if t.startswith("V"):
+        return "V"
     return t
 
 
